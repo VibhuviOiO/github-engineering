@@ -16,7 +16,7 @@ jobs:
   install:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Install Dependencies
         uses: VibhuviOiO/github-engineering/.github/actions/ci/install/nodejs@main
@@ -27,7 +27,7 @@ jobs:
     needs: install
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Run Tests
         uses: VibhuviOiO/github-engineering/.github/actions/ci/test/nodejs@main
@@ -37,7 +37,7 @@ jobs:
     needs: test
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Quality Check
         uses: VibhuviOiO/github-engineering/.github/actions/ci/quality/nodejs@main
@@ -46,7 +46,7 @@ jobs:
     needs: test
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Dependency Scan
         uses: VibhuviOiO/github-engineering/.github/actions/secops/dependency-scan@main
@@ -57,7 +57,7 @@ jobs:
     needs: dependency-scan
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Secret Scan
         uses: VibhuviOiO/github-engineering/.github/actions/secops/secret-scan@main
@@ -66,7 +66,7 @@ jobs:
     needs: secret-scan
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: SAST Scan
         uses: VibhuviOiO/github-engineering/.github/actions/secops/sast-scan@main
@@ -75,7 +75,7 @@ jobs:
     needs: sast-scan
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Docker Build
         uses: VibhuviOiO/github-engineering/.github/actions/ci/docker-build@main
@@ -93,7 +93,7 @@ jobs:
         uses: VibhuviOiO/github-engineering/.github/actions/secops/sbom-generate@main
 
       - name: Upload SBOM
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: sbom
           path: sbom.json
@@ -102,7 +102,7 @@ jobs:
     needs: container-security
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Upload Coverage
         uses: VibhuviOiO/github-engineering/.github/actions/ci/artifact-upload@main
@@ -119,7 +119,7 @@ jobs:
     needs: artifact-upload
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Validate Release Version
         uses: VibhuviOiO/github-engineering/.github/actions/ci/release-version@main
